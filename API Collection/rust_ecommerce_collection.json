@@ -1,0 +1,2026 @@
+{
+	"info": {
+		"_postman_id": "c8ee7d65-9dde-4623-ae4c-218ce6c637b8",
+		"name": "Rust-Ecommerce",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45790839"
+	},
+	"item": [
+		{
+			"name": "User Auth",
+			"item": [
+				{
+					"name": "signup",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Harsh Solanki\",\n  \"email\": \"harsh@gmail.com\",\n  \"password\": \"Harsh@123\",\n  \"role\": \"customer\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"roshanjha8200@gmail.com\",\n  \"password\": \"Roshan@123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAyMjQ4NDh9.hDNPEraTSED_Y8z91GXubw8aRvOwnD4w8SY5mLCciW0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/auth/me",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Category",
+			"item": [
+				{
+					"name": "get all categories",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk3MDgwNzF9.wTwoauo1iN-jq7KARhLUGUOKi8lI0doYuik-WXpeomE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/categories",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk3MDgwNzF9.wTwoauo1iN-jq7KARhLUGUOKi8lI0doYuik-WXpeomE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Stationary\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/categories",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get category by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk3MDgwNzF9.wTwoauo1iN-jq7KARhLUGUOKi8lI0doYuik-WXpeomE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/categories/f4d923fd-c77b-4f38-83fc-2c2e9d828b6f",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"categories",
+								"f4d923fd-c77b-4f38-83fc-2c2e9d828b6f"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk3MDgwNzF9.wTwoauo1iN-jq7KARhLUGUOKi8lI0doYuik-WXpeomE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"stationery\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/categories/f4d923fd-c77b-4f38-83fc-2c2e9d828b6f",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"categories",
+								"f4d923fd-c77b-4f38-83fc-2c2e9d828b6f"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk3MDgwNzF9.wTwoauo1iN-jq7KARhLUGUOKi8lI0doYuik-WXpeomE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/categories/f4d923fd-c77b-4f38-83fc-2c2e9d828b6f",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"categories",
+								"f4d923fd-c77b-4f38-83fc-2c2e9d828b6f"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Product",
+			"item": [
+				{
+					"name": "get all product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/products",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk5MDMxOTN9.Ub47QyCGR3UTdFD2lvnVYjY3KVXcyS_OIL4QUSb-JAU",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"iPhone 15\",\n  \"description\": \"Latest Apple smartphone\",\n  \"price\": 1,\n  \"stock_quantity\": 1,\n  \"category_id\": \"47f21cd7-bf70-49d2-9f3e-a678a8a85ff1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/products",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get product by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk3MDgwNzF9.wTwoauo1iN-jq7KARhLUGUOKi8lI0doYuik-WXpeomE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/products/8ac15242-1130-41a9-ad72-404ffc5343b3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"products",
+								"8ac15242-1130-41a9-ad72-404ffc5343b3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk5MDMxOTN9.Ub47QyCGR3UTdFD2lvnVYjY3KVXcyS_OIL4QUSb-JAU",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"stock_quantity\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/products/e89d69b7-b8c3-4cfd-a341-6788b734b140",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"products",
+								"e89d69b7-b8c3-4cfd-a341-6788b734b140"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAyMjQ4NDh9.hDNPEraTSED_Y8z91GXubw8aRvOwnD4w8SY5mLCciW0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/products/cc046632-f87a-43e4-b6a2-6787abdbbc7e",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"products",
+								"cc046632-f87a-43e4-b6a2-6787abdbbc7e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search product",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/products/search?query=Slim",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"products",
+								"search"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "Slim"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Filter product",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/products/filter?category_id=47f21cd7-bf70-49d2-9f3e-a678a8a85ff1&min_price=500&max_price=2500&in_stock=true&keyword=Smartphone",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"products",
+								"filter"
+							],
+							"query": [
+								{
+									"key": "category_id",
+									"value": "47f21cd7-bf70-49d2-9f3e-a678a8a85ff1"
+								},
+								{
+									"key": "min_price",
+									"value": "500"
+								},
+								{
+									"key": "max_price",
+									"value": "2500"
+								},
+								{
+									"key": "in_stock",
+									"value": "true"
+								},
+								{
+									"key": "keyword",
+									"value": "Smartphone"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "restore product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAyMjQ4NDh9.hDNPEraTSED_Y8z91GXubw8aRvOwnD4w8SY5mLCciW0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/products/fb3d5c02-0e3b-4d2e-9a1d-e34f3f66a936/restore",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"products",
+								"fb3d5c02-0e3b-4d2e-9a1d-e34f3f66a936",
+								"restore"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "inactve product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAyMjQ4NDh9.hDNPEraTSED_Y8z91GXubw8aRvOwnD4w8SY5mLCciW0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/products/inactive",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"products",
+								"inactive"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Salse Report",
+			"item": [
+				{
+					"name": "daily",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const data = pm.response.json();",
+									"",
+									"const html = `",
+									"<!DOCTYPE html>",
+									"<html>",
+									"<head>",
+									"  <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>",
+									"  <style>",
+									"    body {",
+									"      font-family: Arial, sans-serif;",
+									"      padding: 20px;",
+									"      background-color: #ffffff;",
+									"      color: #000000;",
+									"    }",
+									"",
+									"    table {",
+									"      border-collapse: collapse;",
+									"      width: 100%;",
+									"      margin-bottom: 20px;",
+									"    }",
+									"",
+									"    th, td {",
+									"      border: 1px solid #ddd;",
+									"      padding: 8px;",
+									"      text-align: left;",
+									"      font-size: 14px;",
+									"    }",
+									"",
+									"    th {",
+									"      background-color: #f2f2f2;",
+									"    }",
+									"",
+									"    h2, h3 {",
+									"      margin-top: 40px;",
+									"    }",
+									"",
+									"    canvas {",
+									"      max-width: 500px;",
+									"      max-height: 300px;",
+									"    }",
+									"",
+									"    .section {",
+									"      display: flex;",
+									"      flex-wrap: wrap;",
+									"      gap: 40px;",
+									"      align-items: flex-start;",
+									"      margin-bottom: 40px;",
+									"    }",
+									"",
+									"    .chart-container {",
+									"      flex: 1 1 500px;",
+									"    }",
+									"",
+									"    .table-container {",
+									"      flex: 1 1 500px;",
+									"      min-width: 300px;",
+									"    }",
+									"",
+									"    @media (prefers-color-scheme: dark) {",
+									"      body {",
+									"        background-color: #1e1e1e;",
+									"        color: #f1f1f1;",
+									"      }",
+									"",
+									"      th {",
+									"        background-color: #2c2c2c;",
+									"        color: #f1f1f1;",
+									"      }",
+									"",
+									"      td {",
+									"        border-color: #444;",
+									"      }",
+									"",
+									"      table {",
+									"        border-color: #444;",
+									"      }",
+									"    }",
+									"  </style>",
+									"</head>",
+									"<body>",
+									"",
+									"  <h2>📊 Sales Summary</h2>",
+									"  <table>",
+									"    <tr><th>Metric</th><th>Value</th></tr>",
+									"    <tr><td>Total Sales</td><td>${data.total_sales}</td></tr>",
+									"    <tr><td>Total Orders</td><td>${data.total_orders}</td></tr>",
+									"    <tr><td>Average Order Value</td><td>${data.average_order_value}</td></tr>",
+									"    <tr><td>Total Products Sold</td><td>${data.total_products_sold}</td></tr>",
+									"    <tr><td>Average Items per Order</td><td>${data.average_items_per_order}</td></tr>",
+									"    <tr><td>New Customer Orders</td><td>${data.new_customer_orders}</td></tr>",
+									"    <tr><td>Returning Customer Orders</td><td>${data.returning_customer_orders}</td></tr>",
+									"    <tr><td>Start Date</td><td>${data.start_date}</td></tr>",
+									"    <tr><td>End Date</td><td>${data.end_date}</td></tr>",
+									"  </table>",
+									"",
+									"  <h3>🔥 Top Selling Products</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Product ID</th><th>Total Quantity Sold</th></tr>",
+									"        ${data.top_selling_products.map(p => `<tr><td>${p.product_id}</td><td>${p.total_quantity_sold}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"topProductsChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <h3>❌ Most Cancelled Products</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Product Name</th><th>Cancel Count</th></tr>",
+									"        ${data.most_cancelled_products.map(p => `<tr><td>${p.product_name}</td><td>${p.cancel_count}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"cancelledProductsChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <h3>💰 Revenue by Status</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Status</th><th>Revenue</th></tr>",
+									"        ${data.revenue_by_status.map(r => `<tr><td>${r.status}</td><td>${r.revenue}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"revenueChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <script>",
+									"    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;",
+									"    const textColor = isDarkMode ? '#f1f1f1' : '#000000';",
+									"    const gridColor = isDarkMode ? '#444444' : '#cccccc';",
+									"",
+									"    new Chart(document.getElementById('topProductsChart'), {",
+									"      type: 'bar',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.top_selling_products.map(p => p.product_id))},",
+									"        datasets: [{",
+									"          label: 'Quantity Sold',",
+									"          data: ${JSON.stringify(data.top_selling_products.map(p => p.total_quantity_sold))},",
+									"          backgroundColor: 'rgba(54, 162, 235, 0.7)'",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: { display: false }",
+									"        },",
+									"        scales: {",
+									"          y: {",
+									"            beginAtZero: true,",
+									"            ticks: { color: textColor },",
+									"            grid: { color: gridColor }",
+									"          },",
+									"          x: {",
+									"            ticks: { color: textColor },",
+									"            grid: { color: gridColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"",
+									"    new Chart(document.getElementById('cancelledProductsChart'), {",
+									"      type: 'pie',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.most_cancelled_products.map(p => p.product_name))},",
+									"        datasets: [{",
+									"          data: ${JSON.stringify(data.most_cancelled_products.map(p => p.cancel_count))},",
+									"          backgroundColor: ['#e74c3c', '#f39c12', '#d35400', '#c0392b', '#e67e22']",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: {",
+									"            position: 'bottom',",
+									"            labels: { color: textColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"",
+									"    new Chart(document.getElementById('revenueChart'), {",
+									"      type: 'doughnut',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.revenue_by_status.map(r => r.status))},",
+									"        datasets: [{",
+									"          data: ${JSON.stringify(data.revenue_by_status.map(r => r.revenue))},",
+									"          backgroundColor: ['#2ecc71', '#1abc9c', '#3498db', '#9b59b6', '#34495e']",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: {",
+									"            position: 'bottom',",
+									"            labels: { color: textColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"  </script>",
+									"</body>",
+									"</html>",
+									"`;",
+									"",
+									"pm.visualizer.set(html);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAyMjQ4NDh9.hDNPEraTSED_Y8z91GXubw8aRvOwnD4w8SY5mLCciW0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/reports/sales/daily",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"reports",
+								"sales",
+								"daily"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "weekly",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const data = pm.response.json();",
+									"",
+									"const html = `",
+									"<!DOCTYPE html>",
+									"<html>",
+									"<head>",
+									"  <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>",
+									"  <style>",
+									"    body {",
+									"      font-family: Arial, sans-serif;",
+									"      padding: 20px;",
+									"      background-color: #ffffff;",
+									"      color: #000000;",
+									"    }",
+									"",
+									"    table {",
+									"      border-collapse: collapse;",
+									"      width: 100%;",
+									"      margin-bottom: 20px;",
+									"    }",
+									"",
+									"    th, td {",
+									"      border: 1px solid #ddd;",
+									"      padding: 8px;",
+									"      text-align: left;",
+									"      font-size: 14px;",
+									"    }",
+									"",
+									"    th {",
+									"      background-color: #f2f2f2;",
+									"    }",
+									"",
+									"    h2, h3 {",
+									"      margin-top: 40px;",
+									"    }",
+									"",
+									"    canvas {",
+									"      max-width: 500px;",
+									"      max-height: 300px;",
+									"    }",
+									"",
+									"    .section {",
+									"      display: flex;",
+									"      flex-wrap: wrap;",
+									"      gap: 40px;",
+									"      align-items: flex-start;",
+									"      margin-bottom: 40px;",
+									"    }",
+									"",
+									"    .chart-container {",
+									"      flex: 1 1 500px;",
+									"    }",
+									"",
+									"    .table-container {",
+									"      flex: 1 1 500px;",
+									"      min-width: 300px;",
+									"    }",
+									"",
+									"    @media (prefers-color-scheme: dark) {",
+									"      body {",
+									"        background-color: #1e1e1e;",
+									"        color: #f1f1f1;",
+									"      }",
+									"",
+									"      th {",
+									"        background-color: #2c2c2c;",
+									"        color: #f1f1f1;",
+									"      }",
+									"",
+									"      td {",
+									"        border-color: #444;",
+									"      }",
+									"",
+									"      table {",
+									"        border-color: #444;",
+									"      }",
+									"    }",
+									"  </style>",
+									"</head>",
+									"<body>",
+									"",
+									"  <h2>📊 Sales Summary</h2>",
+									"  <table>",
+									"    <tr><th>Metric</th><th>Value</th></tr>",
+									"    <tr><td>Total Sales</td><td>${data.total_sales}</td></tr>",
+									"    <tr><td>Total Orders</td><td>${data.total_orders}</td></tr>",
+									"    <tr><td>Average Order Value</td><td>${data.average_order_value}</td></tr>",
+									"    <tr><td>Total Products Sold</td><td>${data.total_products_sold}</td></tr>",
+									"    <tr><td>Average Items per Order</td><td>${data.average_items_per_order}</td></tr>",
+									"    <tr><td>New Customer Orders</td><td>${data.new_customer_orders}</td></tr>",
+									"    <tr><td>Returning Customer Orders</td><td>${data.returning_customer_orders}</td></tr>",
+									"    <tr><td>Start Date</td><td>${data.start_date}</td></tr>",
+									"    <tr><td>End Date</td><td>${data.end_date}</td></tr>",
+									"  </table>",
+									"",
+									"  <h3>🔥 Top Selling Products</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Product ID</th><th>Total Quantity Sold</th></tr>",
+									"        ${data.top_selling_products.map(p => `<tr><td>${p.product_id}</td><td>${p.total_quantity_sold}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"topProductsChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <h3>❌ Most Cancelled Products</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Product Name</th><th>Cancel Count</th></tr>",
+									"        ${data.most_cancelled_products.map(p => `<tr><td>${p.product_name}</td><td>${p.cancel_count}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"cancelledProductsChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <h3>💰 Revenue by Status</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Status</th><th>Revenue</th></tr>",
+									"        ${data.revenue_by_status.map(r => `<tr><td>${r.status}</td><td>${r.revenue}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"revenueChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <script>",
+									"    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;",
+									"    const textColor = isDarkMode ? '#f1f1f1' : '#000000';",
+									"    const gridColor = isDarkMode ? '#444444' : '#cccccc';",
+									"",
+									"    new Chart(document.getElementById('topProductsChart'), {",
+									"      type: 'bar',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.top_selling_products.map(p => p.product_id))},",
+									"        datasets: [{",
+									"          label: 'Quantity Sold',",
+									"          data: ${JSON.stringify(data.top_selling_products.map(p => p.total_quantity_sold))},",
+									"          backgroundColor: 'rgba(54, 162, 235, 0.7)'",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: { display: false }",
+									"        },",
+									"        scales: {",
+									"          y: {",
+									"            beginAtZero: true,",
+									"            ticks: { color: textColor },",
+									"            grid: { color: gridColor }",
+									"          },",
+									"          x: {",
+									"            ticks: { color: textColor },",
+									"            grid: { color: gridColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"",
+									"    new Chart(document.getElementById('cancelledProductsChart'), {",
+									"      type: 'pie',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.most_cancelled_products.map(p => p.product_name))},",
+									"        datasets: [{",
+									"          data: ${JSON.stringify(data.most_cancelled_products.map(p => p.cancel_count))},",
+									"          backgroundColor: ['#e74c3c', '#f39c12', '#d35400', '#c0392b', '#e67e22']",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: {",
+									"            position: 'bottom',",
+									"            labels: { color: textColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"",
+									"    new Chart(document.getElementById('revenueChart'), {",
+									"      type: 'doughnut',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.revenue_by_status.map(r => r.status))},",
+									"        datasets: [{",
+									"          data: ${JSON.stringify(data.revenue_by_status.map(r => r.revenue))},",
+									"          backgroundColor: ['#2ecc71', '#1abc9c', '#3498db', '#9b59b6', '#34495e']",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: {",
+									"            position: 'bottom',",
+									"            labels: { color: textColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"  </script>",
+									"</body>",
+									"</html>",
+									"`;",
+									"",
+									"pm.visualizer.set(html);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAyMjQ4NDh9.hDNPEraTSED_Y8z91GXubw8aRvOwnD4w8SY5mLCciW0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/reports/sales/weekly",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"reports",
+								"sales",
+								"weekly"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "monthly",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const data = pm.response.json();",
+									"",
+									"const html = `",
+									"<!DOCTYPE html>",
+									"<html>",
+									"<head>",
+									"  <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>",
+									"  <style>",
+									"    body {",
+									"      font-family: Arial, sans-serif;",
+									"      padding: 20px;",
+									"      background-color: #ffffff;",
+									"      color: #000000;",
+									"    }",
+									"",
+									"    table {",
+									"      border-collapse: collapse;",
+									"      width: 100%;",
+									"      margin-bottom: 20px;",
+									"    }",
+									"",
+									"    th, td {",
+									"      border: 1px solid #ddd;",
+									"      padding: 8px;",
+									"      text-align: left;",
+									"      font-size: 14px;",
+									"    }",
+									"",
+									"    th {",
+									"      background-color: #f2f2f2;",
+									"    }",
+									"",
+									"    h2, h3 {",
+									"      margin-top: 40px;",
+									"    }",
+									"",
+									"    canvas {",
+									"      max-width: 500px;",
+									"      max-height: 300px;",
+									"    }",
+									"",
+									"    .section {",
+									"      display: flex;",
+									"      flex-wrap: wrap;",
+									"      gap: 40px;",
+									"      align-items: flex-start;",
+									"      margin-bottom: 40px;",
+									"    }",
+									"",
+									"    .chart-container {",
+									"      flex: 1 1 500px;",
+									"    }",
+									"",
+									"    .table-container {",
+									"      flex: 1 1 500px;",
+									"      min-width: 300px;",
+									"    }",
+									"",
+									"    @media (prefers-color-scheme: dark) {",
+									"      body {",
+									"        background-color: #1e1e1e;",
+									"        color: #f1f1f1;",
+									"      }",
+									"",
+									"      th {",
+									"        background-color: #2c2c2c;",
+									"        color: #f1f1f1;",
+									"      }",
+									"",
+									"      td {",
+									"        border-color: #444;",
+									"      }",
+									"",
+									"      table {",
+									"        border-color: #444;",
+									"      }",
+									"    }",
+									"  </style>",
+									"</head>",
+									"<body>",
+									"",
+									"  <h2>📊 Sales Summary</h2>",
+									"  <table>",
+									"    <tr><th>Metric</th><th>Value</th></tr>",
+									"    <tr><td>Total Sales</td><td>${data.total_sales}</td></tr>",
+									"    <tr><td>Total Orders</td><td>${data.total_orders}</td></tr>",
+									"    <tr><td>Average Order Value</td><td>${data.average_order_value}</td></tr>",
+									"    <tr><td>Total Products Sold</td><td>${data.total_products_sold}</td></tr>",
+									"    <tr><td>Average Items per Order</td><td>${data.average_items_per_order}</td></tr>",
+									"    <tr><td>New Customer Orders</td><td>${data.new_customer_orders}</td></tr>",
+									"    <tr><td>Returning Customer Orders</td><td>${data.returning_customer_orders}</td></tr>",
+									"    <tr><td>Start Date</td><td>${data.start_date}</td></tr>",
+									"    <tr><td>End Date</td><td>${data.end_date}</td></tr>",
+									"  </table>",
+									"",
+									"  <h3>🔥 Top Selling Products</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Product ID</th><th>Total Quantity Sold</th></tr>",
+									"        ${data.top_selling_products.map(p => `<tr><td>${p.product_id}</td><td>${p.total_quantity_sold}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"topProductsChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <h3>❌ Most Cancelled Products</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Product Name</th><th>Cancel Count</th></tr>",
+									"        ${data.most_cancelled_products.map(p => `<tr><td>${p.product_name}</td><td>${p.cancel_count}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"cancelledProductsChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <h3>💰 Revenue by Status</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Status</th><th>Revenue</th></tr>",
+									"        ${data.revenue_by_status.map(r => `<tr><td>${r.status}</td><td>${r.revenue}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"revenueChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <script>",
+									"    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;",
+									"    const textColor = isDarkMode ? '#f1f1f1' : '#000000';",
+									"    const gridColor = isDarkMode ? '#444444' : '#cccccc';",
+									"",
+									"    new Chart(document.getElementById('topProductsChart'), {",
+									"      type: 'bar',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.top_selling_products.map(p => p.product_id))},",
+									"        datasets: [{",
+									"          label: 'Quantity Sold',",
+									"          data: ${JSON.stringify(data.top_selling_products.map(p => p.total_quantity_sold))},",
+									"          backgroundColor: 'rgba(54, 162, 235, 0.7)'",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: { display: false }",
+									"        },",
+									"        scales: {",
+									"          y: {",
+									"            beginAtZero: true,",
+									"            ticks: { color: textColor },",
+									"            grid: { color: gridColor }",
+									"          },",
+									"          x: {",
+									"            ticks: { color: textColor },",
+									"            grid: { color: gridColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"",
+									"    new Chart(document.getElementById('cancelledProductsChart'), {",
+									"      type: 'pie',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.most_cancelled_products.map(p => p.product_name))},",
+									"        datasets: [{",
+									"          data: ${JSON.stringify(data.most_cancelled_products.map(p => p.cancel_count))},",
+									"          backgroundColor: ['#e74c3c', '#f39c12', '#d35400', '#c0392b', '#e67e22']",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: {",
+									"            position: 'bottom',",
+									"            labels: { color: textColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"",
+									"    new Chart(document.getElementById('revenueChart'), {",
+									"      type: 'doughnut',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.revenue_by_status.map(r => r.status))},",
+									"        datasets: [{",
+									"          data: ${JSON.stringify(data.revenue_by_status.map(r => r.revenue))},",
+									"          backgroundColor: ['#2ecc71', '#1abc9c', '#3498db', '#9b59b6', '#34495e']",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: {",
+									"            position: 'bottom',",
+									"            labels: { color: textColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"  </script>",
+									"</body>",
+									"</html>",
+									"`;",
+									"",
+									"pm.visualizer.set(html);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAzMjU5NzV9.fR_oeMEmliio9Az_4PPFPvMaJvXlKXbf_zijPdoHWHQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/reports/sales/monthly",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"reports",
+								"sales",
+								"monthly"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "yearly",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const data = pm.response.json();",
+									"",
+									"const html = `",
+									"<!DOCTYPE html>",
+									"<html>",
+									"<head>",
+									"  <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>",
+									"  <style>",
+									"    body {",
+									"      font-family: Arial, sans-serif;",
+									"      padding: 20px;",
+									"      background-color: #ffffff;",
+									"      color: #000000;",
+									"    }",
+									"",
+									"    table {",
+									"      border-collapse: collapse;",
+									"      width: 100%;",
+									"      margin-bottom: 20px;",
+									"    }",
+									"",
+									"    th, td {",
+									"      border: 1px solid #ddd;",
+									"      padding: 8px;",
+									"      text-align: left;",
+									"      font-size: 14px;",
+									"    }",
+									"",
+									"    th {",
+									"      background-color: #f2f2f2;",
+									"    }",
+									"",
+									"    h2, h3 {",
+									"      margin-top: 40px;",
+									"    }",
+									"",
+									"    canvas {",
+									"      max-width: 500px;",
+									"      max-height: 300px;",
+									"    }",
+									"",
+									"    .section {",
+									"      display: flex;",
+									"      flex-wrap: wrap;",
+									"      gap: 40px;",
+									"      align-items: flex-start;",
+									"      margin-bottom: 40px;",
+									"    }",
+									"",
+									"    .chart-container {",
+									"      flex: 1 1 500px;",
+									"    }",
+									"",
+									"    .table-container {",
+									"      flex: 1 1 500px;",
+									"      min-width: 300px;",
+									"    }",
+									"",
+									"    @media (prefers-color-scheme: dark) {",
+									"      body {",
+									"        background-color: #1e1e1e;",
+									"        color: #f1f1f1;",
+									"      }",
+									"",
+									"      th {",
+									"        background-color: #2c2c2c;",
+									"        color: #f1f1f1;",
+									"      }",
+									"",
+									"      td {",
+									"        border-color: #444;",
+									"      }",
+									"",
+									"      table {",
+									"        border-color: #444;",
+									"      }",
+									"    }",
+									"  </style>",
+									"</head>",
+									"<body>",
+									"",
+									"  <h2>📊 Sales Summary</h2>",
+									"  <table>",
+									"    <tr><th>Metric</th><th>Value</th></tr>",
+									"    <tr><td>Total Sales</td><td>${data.total_sales}</td></tr>",
+									"    <tr><td>Total Orders</td><td>${data.total_orders}</td></tr>",
+									"    <tr><td>Average Order Value</td><td>${data.average_order_value}</td></tr>",
+									"    <tr><td>Total Products Sold</td><td>${data.total_products_sold}</td></tr>",
+									"    <tr><td>Average Items per Order</td><td>${data.average_items_per_order}</td></tr>",
+									"    <tr><td>New Customer Orders</td><td>${data.new_customer_orders}</td></tr>",
+									"    <tr><td>Returning Customer Orders</td><td>${data.returning_customer_orders}</td></tr>",
+									"    <tr><td>Start Date</td><td>${data.start_date}</td></tr>",
+									"    <tr><td>End Date</td><td>${data.end_date}</td></tr>",
+									"  </table>",
+									"",
+									"  <h3>🔥 Top Selling Products</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Product ID</th><th>Total Quantity Sold</th></tr>",
+									"        ${data.top_selling_products.map(p => `<tr><td>${p.product_id}</td><td>${p.total_quantity_sold}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"topProductsChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <h3>❌ Most Cancelled Products</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Product Name</th><th>Cancel Count</th></tr>",
+									"        ${data.most_cancelled_products.map(p => `<tr><td>${p.product_name}</td><td>${p.cancel_count}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"cancelledProductsChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <h3>💰 Revenue by Status</h3>",
+									"  <div class=\"section\">",
+									"    <div class=\"table-container\">",
+									"      <table>",
+									"        <tr><th>Status</th><th>Revenue</th></tr>",
+									"        ${data.revenue_by_status.map(r => `<tr><td>${r.status}</td><td>${r.revenue}</td></tr>`).join('')}",
+									"      </table>",
+									"    </div>",
+									"    <div class=\"chart-container\">",
+									"      <canvas id=\"revenueChart\"></canvas>",
+									"    </div>",
+									"  </div>",
+									"",
+									"  <script>",
+									"    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;",
+									"    const textColor = isDarkMode ? '#f1f1f1' : '#000000';",
+									"    const gridColor = isDarkMode ? '#444444' : '#cccccc';",
+									"",
+									"    new Chart(document.getElementById('topProductsChart'), {",
+									"      type: 'bar',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.top_selling_products.map(p => p.product_id))},",
+									"        datasets: [{",
+									"          label: 'Quantity Sold',",
+									"          data: ${JSON.stringify(data.top_selling_products.map(p => p.total_quantity_sold))},",
+									"          backgroundColor: 'rgba(54, 162, 235, 0.7)'",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: { display: false }",
+									"        },",
+									"        scales: {",
+									"          y: {",
+									"            beginAtZero: true,",
+									"            ticks: { color: textColor },",
+									"            grid: { color: gridColor }",
+									"          },",
+									"          x: {",
+									"            ticks: { color: textColor },",
+									"            grid: { color: gridColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"",
+									"    new Chart(document.getElementById('cancelledProductsChart'), {",
+									"      type: 'pie',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.most_cancelled_products.map(p => p.product_name))},",
+									"        datasets: [{",
+									"          data: ${JSON.stringify(data.most_cancelled_products.map(p => p.cancel_count))},",
+									"          backgroundColor: ['#e74c3c', '#f39c12', '#d35400', '#c0392b', '#e67e22']",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: {",
+									"            position: 'bottom',",
+									"            labels: { color: textColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"",
+									"    new Chart(document.getElementById('revenueChart'), {",
+									"      type: 'doughnut',",
+									"      data: {",
+									"        labels: ${JSON.stringify(data.revenue_by_status.map(r => r.status))},",
+									"        datasets: [{",
+									"          data: ${JSON.stringify(data.revenue_by_status.map(r => r.revenue))},",
+									"          backgroundColor: ['#2ecc71', '#1abc9c', '#3498db', '#9b59b6', '#34495e']",
+									"        }]",
+									"      },",
+									"      options: {",
+									"        responsive: true,",
+									"        plugins: {",
+									"          legend: {",
+									"            position: 'bottom',",
+									"            labels: { color: textColor }",
+									"          }",
+									"        }",
+									"      }",
+									"    });",
+									"  </script>",
+									"</body>",
+									"</html>",
+									"`;",
+									"",
+									"pm.visualizer.set(html);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAyMjQ4NDh9.hDNPEraTSED_Y8z91GXubw8aRvOwnD4w8SY5mLCciW0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/reports/sales/yearly",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"reports",
+								"sales",
+								"yearly"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Custom",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAxMzYyMzN9.9bFmHwPO9cztdriPuzd4IpxyZ9sEm4L5vbKrKplUnT0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/reports/sales/custom?from=2025-01-01T00:00:00Z&to=2025-06-15T23:59:59Z",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"reports",
+								"sales",
+								"custom"
+							],
+							"query": [
+								{
+									"key": "from",
+									"value": "2025-01-01T00:00:00Z"
+								},
+								{
+									"key": "to",
+									"value": "2025-06-15T23:59:59Z"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAyMjQ4NDh9.hDNPEraTSED_Y8z91GXubw8aRvOwnD4w8SY5mLCciW0",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Order",
+			"item": [
+				{
+					"name": "get all order by admin",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAzMjU5NzV9.fR_oeMEmliio9Az_4PPFPvMaJvXlKXbf_zijPdoHWHQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/orders",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create new order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAzMjU5NzV9.fR_oeMEmliio9Az_4PPFPvMaJvXlKXbf_zijPdoHWHQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"items\": [\n        {\n            \"product_id\": \"c6212d67-deed-4c0e-8dd6-220246ca8b29\",\n            \"quantity\": 1\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/orders",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get users order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk5MDA1Mzh9.HxLqIqK6Ox6S3hBRx7VZq8Rd7mYE2wA-6-0p_RTea24",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/orders/user",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"orders",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get order by id for user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk5MDA1Mzh9.HxLqIqK6Ox6S3hBRx7VZq8Rd7mYE2wA-6-0p_RTea24",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/orders/user/960d776f-3244-4302-8c4c-379e31d91d3f",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"orders",
+								"user",
+								"960d776f-3244-4302-8c4c-379e31d91d3f"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "user cancle order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0ODI4MjQwOS1iNDVjLTQ3YmUtODcxYi05MDQ2ZjAyOGQxZDEiLCJyb2xlIjoiY3VzdG9tZXIiLCJleHAiOjE3NTAxMzY1ODJ9.g_UtnCJl6KDmvJkt1k95xRKIlRQ66W33FA_Z0nGbOfk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/orders/user/7f873e09-db06-4302-a080-d31535bae389/cancel",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"orders",
+								"user",
+								"7f873e09-db06-4302-a080-d31535bae389",
+								"cancel"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get orders by user for admin",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk5MDA1Mzh9.HxLqIqK6Ox6S3hBRx7VZq8Rd7mYE2wA-6-0p_RTea24",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/orders/admin/user/0784d5e3-18ad-4fa4-b828-219f11858acb",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"orders",
+								"admin",
+								"user",
+								"0784d5e3-18ad-4fa4-b828-219f11858acb"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get order by id by admin",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NDk5MDA1Mzh9.HxLqIqK6Ox6S3hBRx7VZq8Rd7mYE2wA-6-0p_RTea24",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/orders/admin/c6c2b473-4cdb-4af3-b2b4-1810f4aadcfc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"orders",
+								"admin",
+								"c6c2b473-4cdb-4af3-b2b4-1810f4aadcfc"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update order status",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAxMzYyMzN9.9bFmHwPO9cztdriPuzd4IpxyZ9sEm4L5vbKrKplUnT0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"processing\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/orders/admin/6718cd07-acb6-4a99-8685-20638d40b41f/status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"orders",
+								"admin",
+								"6718cd07-acb6-4a99-8685-20638d40b41f",
+								"status"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Dashboard",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAzMjU5NzV9.fR_oeMEmliio9Az_4PPFPvMaJvXlKXbf_zijPdoHWHQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/admin/dashboard",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"admin",
+								"dashboard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Low Stock",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwNzg0ZDVlMy0xOGFkLTRmYTQtYjgyOC0yMTlmMTE4NThhY2IiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTAzMjU5NzV9.fR_oeMEmliio9Az_4PPFPvMaJvXlKXbf_zijPdoHWHQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/admin/stock-alerts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"admin",
+								"stock-alerts"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
